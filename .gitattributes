@@ -1,0 +1,6 @@
+# 모든 텍스트 파일의 줄바꿈을 LF로 통일한다 (OS가 달라도 diff가 깨끗하게)
+* text=auto eol=lf
+
+# Windows 전용 스크립트는 CRLF 유지
+*.bat text eol=crlf
+*.cmd text eol=crlf

@@ -1,0 +1,15 @@
+# Claude Code 개인 설정 (커밋하지 않음)
+CLAUDE.local.md
+.claude/settings.local.json
+
+# 환경 변수와 비밀값
+.env
+.env.*
+!.env.example
+
+# 에디터·OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
