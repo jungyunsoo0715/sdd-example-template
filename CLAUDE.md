@@ -13,7 +13,7 @@
 - 이 파일과 하위 CLAUDE.md가 서로 모순되지 않게 한다. 모순되면 Claude가 아무거나 고른다.
 - 개인 설정(로컬 URL, 선호 등)은 CLAUDE.local.md에 쓴다. .gitignore에 이미 들어 있다.
 - 절대 일어나면 안 되는 일은 여기에 쓰는 것만으로는 막을 수 없다. hooks나 권한 설정(.claude/settings.json)으로 막는다.
-  .env 파일 읽기는 .claude/settings.json에서 이미 막아 두었다.
+  .env 파일 읽기는 .claude/settings.json에서 막아 두었다. 스크립트가 파일을 직접 여는 경우처럼 막지 못하는 경로가 있어서, 확실히 막으려면 sandbox를 켠다.
 -->
 
 ## 프로젝트
@@ -26,23 +26,23 @@
 
 | 문서 | 내용 | 읽는 시점 |
 |---|---|---|
-| `../../Desktop/sdd-example-template/docs/prd.md` | 무엇을, 왜 만드는가. 요구사항 ID(R1...)와 우선순위 | 범위나 우선순위를 판단할 때 |
+| `docs/prd.md` | 무엇을, 왜 만드는가. 요구사항 ID(R1..., NFR1...)와 우선순위 | 범위나 우선순위를 판단할 때, 성능·보안 같은 품질 기준이 필요할 때 |
 | `docs/architecture.md` | 구조, 기술 스택, ERD, 공통 규칙 | 항상 (이 파일 맨 아래에서 불러온다). 5번 "공통 관심사"는 반드시 따른다 |
-| `../../Desktop/sdd-example-template/docs/adr` | 설계 결정과 이유 | 기존 기술·구조를 바꾸려 할 때 관련 ADR을 먼저 확인한다 |
+| `docs/adr/` | 설계 결정과 이유 | 기존 기술·구조를 바꾸려 할 때 관련 ADR을 먼저 확인한다 |
 | `docs/adr-backlog.md` | 아직 정하지 않은 되돌리기 어려운 결정 목록 (임시) | ADR이나 architecture.md를 쓰기 전에. 개발자가 결정해 옮긴 항목만 "완료"로 바꾼다 (ADR은 "채택"된 뒤). 모두 완료되면 파일과 이 줄을 지운다 |
 | `docs/features/<기능>.md` | 기능별 요구사항, 인수 조건(AC), 설계, 작업 계획 | 그 기능의 코드를 만들거나 고치기 전에 |
 
 ## 작업 방식
 
-- 문서는 템플릿(`../../Desktop/sdd-example-template/docs`의 각 문서와 `_template.md`)을 바탕으로 초안을 만든다. 범위, 우선순위, 기술 선택, 인수 조건 같은 결정은 초안에 제안으로만 쓰고 개발자의 확인을 받는다.
-- 기능 작업은 `docs/features/<기능>.md`를 기준으로 한다. 문서가 없으면 구현하지 말고 `../../Desktop/sdd-example-template/docs/features/_template.md`로 문서부터 만들자고 제안한다.
+- 문서는 템플릿(`docs/`의 각 문서와 `_template.md`)을 바탕으로 초안을 만든다. 범위, 우선순위, 기술 선택, 인수 조건 같은 결정은 초안에 제안으로만 쓰고 개발자의 확인을 받는다.
+- 기능 작업은 `docs/features/<기능>.md`를 기준으로 한다. 문서가 없으면 구현하지 말고 `docs/features/_template.md`로 문서부터 만들자고 제안한다.
 - 작은 버그 수정, 리팩터링, 문서 수정은 기능 문서 없이 진행한다. 진행 중 기능 문서의 인수 조건과 다른 동작을 발견하면 먼저 알린다.
 - 기능 문서의 "열린 질문"이 남아 있으면 추측해서 구현하지 않고 먼저 묻는다.
 - 한 번에 기능 문서 "작업 계획"의 한 항목만 진행한다. 한 항목 = 브랜치 하나 = PR 하나.
 - 인수 조건(AC)마다 테스트를 만든다. 테스트 이름이나 주석에 AC ID를 남긴다. (예: `AC-2`)
 - "범위 밖"에 있는 것은 구현하지 않는다. 필요해 보이면 구현 대신 제안만 한다.
 - 문서와 코드가 다르면 임의로 하나를 고르지 않고 어느 쪽이 맞는지 묻는다.
-- 기술 결정이 필요하면 구현 전에 `../../Desktop/sdd-example-template/docs/adr/_template.md`로 ADR 초안(상태: 제안)을 쓰고 확인을 받는다. 채택된 ADR의 결정은 수정하지 않고 새 ADR로 대체한다.
+- 기술 결정이 필요하면 구현 전에 `docs/adr/_template.md`로 ADR 초안(상태: 제안)을 쓰고 확인을 받는다. 채택된 ADR의 결정은 수정하지 않고 새 ADR로 대체한다.
 - 작업 계획 항목이 끝나면 같은 PR에서 기능 문서에 체크하고, 구조가 바뀌었으면 `docs/architecture.md`의 ERD·코드 지도를 갱신한다.
 - 작업을 끝냈다고 보고하기 전에 바꾼 영역의 테스트와 린트를 실행해 통과를 확인한다. 명령은 아래 "명령"과 각 폴더의 CLAUDE.md에 있다.
 
@@ -58,7 +58,7 @@
 
 - 브랜치: `[예: feat/<기능>-<작업 번호>, fix/<내용>]`
 - 커밋 메시지: `[예: Conventional Commits — feat: ..., fix: ..., docs: ...]`
-- PR 본문은 `../../Desktop/sdd-example-template/.github/pull_request_template.md` 형식으로 쓴다.
+- PR 본문은 `.github/pull_request_template.md` 형식으로 쓴다.
 - `main`에 직접 push하지 않는다.
 
 ## 하지 않는 것
