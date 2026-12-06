@@ -34,9 +34,9 @@ flowchart LR
 
 | 컨테이너 | 역할 | 기술 | 결정 근거 |
 |---|---|---|---|
-| 웹 프론트엔드 | [화면 렌더링, API 호출] | [프레임워크, 언어] | [adr/NNNN-...](./adr/) |
-| 백엔드 API | [비즈니스 로직, 인증] | [프레임워크, 언어] | [adr/NNNN-...](./adr/) |
-| 데이터베이스 | [영구 저장] | [DB 종류, 버전] | [adr/NNNN-...](./adr/) |
+| 웹 프론트엔드 | [화면 렌더링, API 호출] | [프레임워크, 언어] | [adr/NNNN-...](../../../Desktop/sdd-example-template/docs/adr) |
+| 백엔드 API | [비즈니스 로직, 인증] | [프레임워크, 언어] | [adr/NNNN-...](../../../Desktop/sdd-example-template/docs/adr) |
+| 데이터베이스 | [영구 저장] | [DB 종류, 버전] | [adr/NNNN-...](../../../Desktop/sdd-example-template/docs/adr) |
 
 ## 3. 코드 지도 (Codemap)
 
@@ -94,24 +94,24 @@ erDiagram
 
 | 엔티티 | 설명 | 관련 기능 문서 |
 |---|---|---|
-| [엔티티 이름] | [무엇을 저장하는지] | [features/xxx.md](./features/) |
+| [엔티티 이름] | [무엇을 저장하는지] | [features/xxx.md](../../../Desktop/sdd-example-template/docs/features) |
 
 ## 5. 공통 관심사 (Cross-cutting Concerns)
 
 <!--
 여러 기능에 똑같이 적용되는 규칙을 모은다. 새 기능을 만들 때 반드시 따른다.
-한 줄 요약 + 구현 위치만 쓰고, 이유는 ADR로 링크한다.
+한 줄 요약 + 구현 위치만 쓴다. 이유를 남길 만한 결정이면 ADR로 링크하고, 아니면 근거 칸은 비운다.
 규칙은 여기에만 쓴다. 루트 CLAUDE.md가 이 문서를 불러오므로 CLAUDE.md에 같은 규칙을 다시 쓰지 않는다.
 테스트 방식처럼 영역마다 다른 규칙은 여기가 아니라 backend/, frontend/의 CLAUDE.md에 쓴다.
 -->
 
 | 관심사 | 규칙 | 구현 위치 | 근거 |
 |---|---|---|---|
-| 인증·인가 | [예: 토큰 방식, 권한 검사는 서버에서] | `[경로]` | [adr/...](./adr/) |
-| 에러 처리 | [예: 공통 에러 응답 형식] | `[경로]` | [adr/...](./adr/) |
-| 로깅 | [예: 요청 ID, 로그 레벨 기준] | `[경로]` | [adr/...](./adr/) |
-| 트랜잭션 | [예: 서비스 계층에서 경계 설정] | `[경로]` | [adr/...](./adr/) |
-| 페이지네이션 | [예: 커서 기반] | `[경로]` | [adr/...](./adr/) |
+| 인증·인가 | [예: 토큰 방식, 권한 검사는 서버에서] | `[경로]` | [adr/...](../../../Desktop/sdd-example-template/docs/adr) |
+| 에러 처리 | [예: 공통 에러 응답 형식] | `[경로]` | [adr/...](../../../Desktop/sdd-example-template/docs/adr) |
+| 로깅 | [예: 요청 ID, 로그 레벨 기준] | `[경로]` | [adr/...](../../../Desktop/sdd-example-template/docs/adr) |
+| 트랜잭션 | [예: 서비스 계층에서 경계 설정] | `[경로]` | [adr/...](../../../Desktop/sdd-example-template/docs/adr) |
+| 페이지네이션 | [예: 커서 기반] | `[경로]` | [adr/...](../../../Desktop/sdd-example-template/docs/adr) |
 
 ## 6. 배포 구조
 
@@ -123,13 +123,14 @@ erDiagram
 | 운영 | [예: 클라우드 서버, 관리형 DB] | [예: main 머지 시 CI/CD 자동 배포] | [도메인, HTTPS] |
 
 - CI: [PR마다 실행하는 검사: 빌드, 테스트, 린트]
-- 모니터링: [로그 수집, 에러 추적, 지표 확인 위치]
+- 모니터링: [헬스 체크 주소, 로그 수집, 에러 추적, 지표 확인 위치]
+- 백업: [DB 백업 주기, 보관 위치, 복원 방법, 마지막으로 복원해 본 날짜]
 
 ## 7. 관련 문서
 
-- [prd.md](./prd.md) — 무엇을, 왜 만드는가
-- [adr/](./adr/) — 설계 결정과 그 이유
-- [features/](./features/) — 기능별 요구사항과 상세 설계
+- [prd.md](../../../Desktop/sdd-example-template/docs/prd.md) — 무엇을, 왜 만드는가
+- [adr/](../../../Desktop/sdd-example-template/docs/adr) — 설계 결정과 그 이유
+- [features/](../../../Desktop/sdd-example-template/docs/features) — 기능별 요구사항과 상세 설계
 - [API 명세 위치] — 예: OpenAPI 파일 또는 자동 생성 문서 주소
 
 <!--
